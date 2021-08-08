@@ -1,6 +1,6 @@
 ## RustSBI: RISC-V指令集监管者模式二进制接口Rust语言实现
 ### 简介
-`RustSBI`项目源于`2020年清华操作系统夏令营`，旨在使用`Rust`语言编写RISC-V指令集中的[SBI](https://github.com/riscv/riscv-sbi-doc)实现，支撑上层系统软件比如操作系统的运行。
+`RustSBI`项目源于`2020年清华操作系统夏令营`，旨在使用`Rust`语言编写RISC-V指令集中的[SBI](https://github.com/riscv/riscv-sbi-doc)实现，支撑上层系统软件比如操作系统的运行。在国际SBI实现列表中获得[编号四](https://github.com/riscv/riscv-sbi-doc/blob/master/riscv-sbi.adoc#39-sbi-implementation-ids)。  
 ### 模块式开发
 `RustSBI`以依赖库和二进制项目两种形式呈现，该项目是依赖库。针对具体RV硬件平台，会分别有具体的具体实现项目。目前我们提供了`qemu`和勘智`k210`两个平台的参考实现：  
 * [rustsbi-qemu](https://github.com/rustsbi/rustsbi-qemu)
