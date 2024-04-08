@@ -1,6 +1,6 @@
 ## RustSBI在VisionFive 2上的支持现状与技术路线
 
-支持现状：RustSBI独立仓库（类似QEMU, K210, D1）中目前没有VisionFive 2的支持包。RustSBI下游项目（Oreboot等）提供对VisionFive 2有限的支持。
+支持现状：RustSBI独立仓库（类似[QEMU](github.com/rustsbi/rustsbi-qemu), [K210](github.com/rustsbi/rustsbi-k210), [D1](github.com/rustsbi/rustsbi-d1)）中目前没有VisionFive 2的支持包。RustSBI下游项目（Oreboot等）提供对VisionFive 2有限的支持。
 
 目前支持的技术堵点在于：DDR外设驱动不开放。这个问题影响U740、VisionFive 1和VisionFive 2平台。
 DDR外设驱动在已有平台上的解决方法：
