@@ -6,7 +6,7 @@ RustSBI独立仓库（类似[QEMU](github.com/rustsbi/rustsbi-qemu), [K210](gith
 
 ### 技术堵点
 
-目前支持的技术堵点在于：DDR外设驱动不开放。这个问题影响U740、VisionFive 1和VisionFive 2平台。
+目前支持的技术堵点在于：DDR外设驱动和引导流程不开放。这个问题影响U740、VisionFive 1和VisionFive 2平台。
 DDR外设驱动在已有平台上的解决方法：
 - QEMU和K210无DDR，不需要编写驱动。
 - 全志D1芯片由欧洲Open Source Firmware（OSFW）社区提供基于逆向分析结果的实现。
@@ -15,6 +15,8 @@ DDR外设驱动在已有平台上的解决方法：
 兼容VisionFive 2平台DDR驱动可能的解决方法是：
 - 和厂家沟通，得到DDR手册或DDR驱动源码，在此基础上整理、重写得到Rust语言驱动。
 - 逆向分析，基于逆向分析结果，得到DDR驱动。但是此路径得到的驱动功能有限。
+
+针对引导流程，U-Boot软件的编译和使用方法对RustSBI的适配工作没有帮助。RustSBI本身需要作为镜像被SoC芯片的ROM代码识别，才能从Rust语言出发保证引导链的安全性。由此，需要以ROM之后第一阶段镜像的形式启动RustSBI。
 
 ### 解决方案
 
