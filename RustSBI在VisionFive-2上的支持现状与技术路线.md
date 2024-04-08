@@ -1,0 +1,17 @@
+支持现状：RustSBI独立仓库（类似QEMU, K210, D1）中目前没有VisionFive 2的支持包。RustSBI下游项目（Oreboot等）提供对VisionFive 2有限的支持。
+
+目前支持的技术堵点在于：DDR外设驱动不开放。这个问题影响U740、VisionFive 1和VisionFive 2平台。
+DDR外设驱动在已有平台上的解决方法：
+- QEMU和K210无DDR，不需要编写驱动。
+- 全志D1芯片由欧洲Open Source Firmware（OSFW）社区提供基于逆向分析结果的实现。
+- SG2002（CV1800B的别名）已经和厂家沟通，得到DDR驱动的C语言源码，重写工作正在进行中。
+
+兼容VisionFive 2平台DDR驱动可能的解决方法是：
+- 和厂家沟通，得到DDR手册或DDR驱动源码，在此基础上整理、重写得到Rust语言驱动。
+- 逆向分析，基于逆向分析结果，得到DDR驱动。但是此路径得到的驱动功能有限。
+
+RustSBI在VisionFive 2上可能采用两种技术路线。
+1.独立包模式。在DDR驱动的基础上，编写启动模块（相当于U-Boot SPL）。在启动模块之后，编写RustSBI实现，从而能够SBI直接启动的方式启动简单操作系统。
+2.平替项目。制作和OpenSBI功能相似、引导链兼容的RustSBI实现，从而直接使用OpenSBI生态的引导程序，如U-Boot和EDK II。制作平替项目时，以兼容C语言生态为目标，而不以“适配OpenSBI”为目标。
+
+
